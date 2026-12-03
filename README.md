@@ -1,137 +1,94 @@
 # Muhammad Argya Vityasy — CV
 
-This repository contains the LaTeX source files for Muhammad Argya Vityasy's curriculum vitae.
+LaTeX source for Muhammad Argya Vityasy's one-page CV.
 
 ## Compiled CV
-[CV](./Muhammad_Argya_Vityasy_CV.pdf)
 
-## Quick Start
+[**Muhammad_Argya_Vityasy_CV.pdf**](./Muhammad_Argya_Vityasy_CV.pdf)
 
-There are three ways to get the PDF:
+The PDF at the repository root is the file the portfolio site downloads. CI
+rebuilds and commits it on every push to `main` that changes the CV source.
 
-### 1. Download the pre-built PDF
+## Source
 
-The latest compiled PDF is available in this repository:
+- `src/main.tex` — content, header, section order, bullets.
+- `src/settings.tex` — XeLaTeX/fontspec setup, page geometry, section and list formatting.
+- `Makefile` — local and Docker build targets.
+- `.github/workflows/build.yml` — build, artifact upload, PDF commit, optional portfolio dispatch.
 
-- **[Muhammad_Argya_Vityasy_CV.pdf](./Muhammad_Argya_Vityasy_CV.pdf)** — click to view/download
+## Requirements
 
-> If you clone or fork this repo, you can always find the latest pre-built PDF at the root.
+- **XeLaTeX** with `fontspec` (TeX Live or MacTeX).
+- **Arial**, or **Liberation Sans** as a metric-compatible fallback. The build also falls back to Helvetica and, in minimal TeX Live containers, TeX Gyre Heros.
+- `make` (optional).
+- Docker (optional, for `make docker`).
 
----
+The CV is A4, one page, and uses real selectable text and links.
 
-### 2. Compile locally
+## Build
 
-You need a working LaTeX distribution (e.g., TeX Live or MiKTeX) and `make` installed.
-
-**Requirements:**
-- `pdflatex` (part of any standard LaTeX distribution)
-- `make` (optional but recommended)
-
-**Steps (with Make):**
+### With Make
 
 ```bash
-git clone https://github.com/vityasyyy/curriculum-vitae.git
-cd curriculum-vitae
-make
+make local
 ```
 
-**Steps (without Make):**
+This runs XeLaTeX twice and copies `build/Muhammad_Argya_Vityasy_CV.pdf` to
+`Muhammad_Argya_Vityasy_CV.pdf` at the repository root.
+
+### Without Make
 
 ```bash
-git clone https://github.com/vityasyyy/curriculum-vitae.git
-cd curriculum-vitae
 mkdir -p build
-pdflatex -output-directory=build -jobname=Muhammad_Argya_Vityasy_CV src/main.tex
-pdflatex -output-directory=build -jobname=Muhammad_Argya_Vityasy_CV src/main.tex
+xelatex -output-directory=build -jobname=Muhammad_Argya_Vityasy_CV src/main.tex
+xelatex -output-directory=build -jobname=Muhammad_Argya_Vityasy_CV src/main.tex
 cp build/Muhammad_Argya_Vityasy_CV.pdf .
 ```
 
-Run twice to resolve hyperlinks and outlines.
+Run XeLaTeX twice so hyperlinks and the PDF outline resolve.
 
-#### Platform-specific notes
-
-**macOS (TeX Live / MacTeX):**
-If `pdflatex` is not found, ensure it is in your `PATH`:
-```bash
-export PATH="/Library/TeX/texbin:/usr/local/texlive/2026/bin/universal-darwin:$PATH"
-make
-```
-
-**Linux (TeX Live):**
-Install via your package manager (e.g., `sudo apt install texlive-full` on Debian/Ubuntu), then run:
-```bash
-make
-```
-
-**Windows (MiKTeX / TeX Live):**
-Open Command Prompt or PowerShell in the repo folder and run:
-```powershell
-make
-```
-
----
-
-### 3. Compile with Docker (no local LaTeX needed)
-
-If you do not want to install a full LaTeX distribution, use the Makefile target:
+### With Docker
 
 ```bash
 make docker
 ```
 
-Or manually:
+Uses `texlive/texlive:latest` with XeLaTeX. No local TeX installation is
+required.
+
+### Clean
 
 ```bash
-docker run --rm -v "$(pwd):/workspace" -w /workspace texlive/texlive:latest \
-  pdflatex -output-directory=build -jobname=Muhammad_Argya_Vityasy_CV src/main.tex
-docker run --rm -v "$(pwd):/workspace" -w /workspace texlive/texlive:latest \
-  pdflatex -output-directory=build -jobname=Muhammad_Argya_Vityasy_CV src/main.tex
-cp build/Muhammad_Argya_Vityasy_CV.pdf .
+make clean
 ```
 
-> **Note:** The first run may take a while as Docker pulls the `texlive/texlive` image (~4 GB). Subsequent runs will be fast.
+Removes `build/` and the root PDF.
 
----
+## CI
 
-## Project Structure
+`.github/workflows/build.yml` runs on:
 
-```
-.
-├── .gitignore                         # Ignores LaTeX build artifacts
-├── Makefile                           # Build automation
-├── Muhammad_Argya_Vityasy_CV.pdf      # Pre-built PDF (tracked)
-├── README.md                          # This file
-├── build/                             # Build output directory (gitignored)
-└── src/
-    ├── main.tex                       # CV content — edit this
-    └── settings.tex                   # Preamble, packages, macros — rarely edited
-```
+- pushes to `main` that touch `src/**`, `Makefile`, or the workflow itself;
+- pull requests that touch those paths;
+- manual `workflow_dispatch`.
 
-### Separation of Concerns
+The workflow compiles with `xu-cheng/latex-action@v3` (`latexmk_use_xelatex:
+true`), installs the Alpine `font-liberation` package so XeLaTeX finds
+Liberation Sans, and uploads the PDF as an artifact. On pushes to `main` it also
+copies the PDF to the repository root and commits it as
+`chore(cv): rebuild PDF`. Generated PDFs are excluded from the path filter, so
+the commit does not re-trigger the workflow.
 
-- **`src/settings.tex`** — All LaTeX boilerplate: package imports, page geometry, custom macros, section formatting, and styling. You should rarely need to edit this.
-- **`src/main.tex`** — The actual curriculum vitae content (heading, education, work experience, projects, skills). This is where you make content updates.
+### Optional portfolio dispatch
 
----
+After committing the rebuilt PDF on `main`, the workflow can send a
+`repository_dispatch` event (`cv-updated`) to `vityasyyy/portfolio` so the site
+can redeploy. This is opt-in:
 
-## Customization
+1. Create a fine-grained personal access token scoped to `vityasyyy/portfolio`
+   with **Contents: Read and write** permission.
+2. Add it to this repository as the `CV_DISPATCH_TOKEN` secret
+   (**Settings → Secrets and variables → Actions**).
 
-To update your CV, edit **`src/main.tex`** and recompile with `make`.
-
-If you want to change fonts, margins, colors, or add new section macros, edit **`src/settings.tex`**.
-
----
-
-## Troubleshooting
-
-| Issue | Solution |
-|-------|----------|
-| `pdflatex: command not found` | Install a LaTeX distribution or use `make docker`. |
-| Overfull hbox warnings | Usually cosmetic; shorten text or adjust column widths in `settings.tex`. |
-| Hyperlinks not resolved | Run `pdflatex` twice (or just use `make`, which does this automatically). |
-
----
-
-## License
-
-This CV template and content are provided for personal use.
+If the secret is absent, the dispatch step is skipped and CI still passes. No
+PAT is created by this repository.
