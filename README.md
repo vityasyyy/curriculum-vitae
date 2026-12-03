@@ -19,7 +19,7 @@ rebuilds and commits it on every push to `main` that changes the CV source.
 ## Requirements
 
 - **XeLaTeX** with `fontspec` (TeX Live or MacTeX).
-- **Arial**, or **Liberation Sans** as a metric-compatible fallback. The build also falls back to Helvetica and, in minimal TeX Live containers, TeX Gyre Heros.
+- **Times New Roman**, or **Liberation Serif** as a metric-compatible fallback. The build also falls back to TeX Gyre Termes in minimal TeX Live containers.
 - `make` (optional).
 - Docker (optional, for `make docker`).
 
@@ -74,7 +74,7 @@ Removes `build/` and the root PDF.
 
 The workflow compiles with `xu-cheng/latex-action@v3` (`latexmk_use_xelatex:
 true`), installs the Alpine `font-liberation` package so XeLaTeX finds
-Liberation Sans, and uploads the PDF as an artifact. On pushes to `main` it also
+Liberation Serif, and uploads the PDF as an artifact. On pushes to `main` it also
 copies the PDF to the repository root and commits it as
 `chore(cv): rebuild PDF`. Generated PDFs are excluded from the path filter, so
 the commit does not re-trigger the workflow.

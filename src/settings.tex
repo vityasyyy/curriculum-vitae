@@ -13,26 +13,22 @@
 }
 
 % ---------- FONTS ----------
-% Arial when available, Liberation Sans (CI) next, then Helvetica.
-% TeX Gyre Heros keeps the Docker build working when no system Arial clone exists.
+% Times New Roman when available, Liberation Serif (CI) next, then TeX Gyre Termes.
+% TeX Gyre Termes keeps the Docker build working when no system Times clone exists.
 \defaultfontfeatures{Ligatures=NoCommon}
-\IfFontExistsTF{Arial}{%
-  \setmainfont{Arial}%
+\IfFontExistsTF{Times New Roman}{%
+  \setmainfont{Times New Roman}%
 }{%
-  \IfFontExistsTF{Liberation Sans}{%
-    \setmainfont{Liberation Sans}%
+  \IfFontExistsTF{Liberation Serif}{%
+    \setmainfont{Liberation Serif}%
   }{%
-    \IfFontExistsTF{Helvetica}{%
-      \setmainfont{Helvetica}%
-    }{%
-      \setmainfont{texgyreheros}[
-        Extension=.otf,
-        UprightFont=*-regular,
-        BoldFont=*-bold,
-        ItalicFont=*-italic,
-        BoldItalicFont=*-bolditalic
-      ]%
-    }%
+    \setmainfont{texgyretermes}[
+      Extension=.otf,
+      UprightFont=*-regular,
+      BoldFont=*-bold,
+      ItalicFont=*-italic,
+      BoldItalicFont=*-bolditalic
+    ]%
   }%
 }
 
@@ -41,7 +37,8 @@
 \raggedbottom
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
-\AtBeginDocument{\fontsize{9}{11.8}\selectfont}
+% docx: 9pt body with w:line=276 (1.15) leading.
+\AtBeginDocument{\fontsize{9}{11.9}\selectfont}
 
 % ---------- LINKS ----------
 \newcommand{\cvlink}[2]{\href{#1}{\underline{#2}}}
