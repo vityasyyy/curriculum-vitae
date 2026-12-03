@@ -3,6 +3,7 @@
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+*.synctex(busy)
 *.out
 *.toc
 *.lof
@@ -21,4 +22,6 @@
 *.ind
 *.brf
 *.xdv
+
+# Local build output; the root PDF is tracked intentionally.
 build/

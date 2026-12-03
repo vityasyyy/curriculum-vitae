@@ -2,84 +2,66 @@
 
 \begin{document}
 
-% ---------- HEADING ----------
-\begin{center}
-    {\Huge \scshape Muhammad Argya Vityasy} \\ \vspace{4pt}
-    \small Jakarta, Indonesia $|$ \href{mailto:vityasyyy@gmail.com}{\underline{vityasyyy@gmail.com}} $|$ (+62) 811 2950 70 $|$ 
-    \href{https://linkedin.com/in/vityasyyy}{\underline{linkedin.com/in/vityasyyy}} $|$
-    \href{https://github.com/vityasyyy}{\underline{github.com/vityasyyy}}
-\end{center}
+% ---------- HEADER ----------
+{\centering
+  {\fontsize{20}{24}\selectfont\bfseries Muhammad Argya Vityasy\par}
+  \vspace{1pt}
+  {\fontsize{12}{14}\selectfont
+    Jakarta, Indonesia | \cvlink{mailto:vityasyyy@gmail.com}{vityasyyy@gmail.com} | (+62) 811 2950 70 | \cvlink{https://www.linkedin.com/in/vityasy}{LinkedIn} | \cvlink{https://github.com/vityasyyy}{GitHub}\par}
+\par}
+\vspace{2pt}
 
 % ---------- EDUCATION ----------
-\section{Education}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {Universitas Gadjah Mada}{Yogyakarta, Indonesia}
-      {Bachelor of Computer Science \textbar{} Cumulative GPA: 3.85/4.00 \textbar{} Expected Graduation: 2027}{August 2023 -- Present}
-  \resumeSubHeadingListEnd
+\cvsection{Education}
+\cvheading{\textbf{Universitas Gadjah Mada} | Yogyakarta, Indonesia}{\textbf{August 2023 – Expected 2027}}
+Bachelor of Computer Science (4th Year) | GPA: 3.87/4.00\par
+\textbf{Relevant Coursework:} Algorithms and Data Structures, Scalable Software Engineering, Cloud Computing, Cyber Security\par
 
 % ---------- WORK EXPERIENCE ----------
-\section{Work Experience}
-  \resumeSubHeadingListStart
+\cvsection{Work Experience}
+\cvjob{Software Engineer Intern}{Xendit}{Jakarta, Indonesia}{September 2026 – Present}
 
-    \resumeSubheading
-      {Software Engineer Intern $|$ GDP Labs}{February 2026 -- June 2026}
-      {Enterprise AI automation platform building multi-agent LLM systems for HR, payroll, and project management workflows.}{}
-      \resumeItemListStart
-        \resumeItem{Built \textbf{LLM-powered agents} with structured outputs and tool execution, orchestrating multi-step HR and project management workflows across 3+ workflow types via routing and provider fallback.}
-        \resumeItem{Built \textbf{data-driven compliance pipelines} that fetch multi-source HR/payroll data and scan structured documents against 8 rule-based checks, auto-generating audit reports to replace manual tracking.}
-        \resumeItem{Built a \textbf{multi-tenant IAM SDK} standardizing authentication across enterprise projects, handling tenant isolation and provider synchronization with \textbf{atomic multi-provider transactions} to prevent partial-state failures on rollback.}
-        \resumeItem{Authored \textbf{Playwright end-to-end test suites} integrated into CI to catch regressions and validate multi-agent tool execution across workflow paths before production deployment.}
-      \resumeItemListEnd
+\cvjob{Software Engineer Intern}{GDP Labs}{Jakarta, Indonesia}{February 2026 – June 2026}
+\textit{Enterprise AI automation platform for multi-agent LLM systems.}\par
+\begin{cvitems}
+  \item Built and deployed multi-agent LLM workflows across \textbf{5+ production client projects}, orchestrating \textbf{8 specialized agents} to automate operational workflows, information retrieval, monitoring, and analytics.
+  \item Automated an internal compliance workflow spanning report validation, organizational data resolution, document processing, and notifications, \textbf{replacing manual tracking with a reproducible reporting pipeline}.
+  \item Designed a shared integration layer for \textbf{5+ external tools}, migrating fragmented MCP-based implementations into a reusable connectors SDK and standardizing how agents accessed external services.
+  \item Re-architected \textbf{multi-tenant IAM provisioning} to improve consistency and failure handling across users, credentials, identities, and roles, using transactional persistence to prevent partially provisioned accounts.
+\end{cvitems}
 
-    \resumeSubheading
-      {Backend Engineer $|$ PT Satria Duta Raya}{October 2025 -- January 2026}
-      {B2B procurement platform enabling businesses to discover ranked products through an asynchronous recommendation pipeline.}{}
-      \resumeItemListStart
-        \resumeItem{Architected a \textbf{Go/Gin backend} with 6 domain boundaries isolating business logic to reduce coupling and simplify feature ownership across a B2B procurement platform.}
-        \resumeItem{Built an \textbf{event-driven product ranking pipeline} on \textbf{Redis Streams} with idempotent consumers, Dead Letter Queues, and retry backoff, decoupling heavy computation from request paths and containing failure blast radius.}
-        \resumeItem{Shipped \textbf{full-stack observability} using \textbf{Prometheus and Grafana} with dashboards and alerting on background worker failures, reducing time to diagnose and resolve production incidents.}
-      \resumeItemListEnd
+\cvjob{Backend Engineer}{PT Satria Duta Raya}{Yogyakarta, Indonesia}{October 2025 – January 2026}
+\textit{B2B procurement platform with asynchronous recommendation capabilities.}\par
+\begin{cvitems}
+  \item Architected a Go/Gin backend across \textbf{6 business domains}, establishing clear service and persistence boundaries to support independent feature development as the platform expanded.
+  \item Built an \textbf{asynchronous recommendation pipeline} with Redis Streams, retries, idempotent processing, and failure isolation to \textbf{reliably execute ranking workloads} in the background.
+  \item Implemented \textbf{monitoring across APIs} and background workers using Prometheus and Grafana, covering service health, application performance, and asynchronous processing failures.
+\end{cvitems}
 
-    \resumeSubheading
-      {Backend Engineer $|$ Jogja International Model United Nation 2025}{April 2025 -- October 2025}
-      {Annual academic simulation of the United Nations bringing together students worldwide for diplomatic debates.}{}
-      \resumeItemListStart
-        \resumeItem{Maintained stable service during \textbf{500+ concurrent registration spikes} by optimizing database connection pooling and query performance, deployed via \textbf{Docker} with Go and PostgreSQL.}
-        \resumeItem{\textbf{Cut manual staff workload by 40\%} by building a \textbf{role-based admin dashboard} with an approval pipeline that automated user verification and permission-managed workflows for 150+ staff actions.}
-      \resumeItemListEnd
+\cvjob{Backend Engineer}{JOINMUN}{Yogyakarta, Indonesia}{April 2025 – October 2025}
+\textit{Jogja International Model UN --- academic simulation platform for global diplomatic debates.}\par
+\begin{cvitems}
+  \item Improved backend and database performance to support \textbf{500+ concurrent registration} users while maintaining \textbf{99.9\% service availability} during peak traffic.
+  \item Built role-based administration and automated participant verification, \textbf{reducing manual staff workload by 40\%} across registration operations.
+\end{cvitems}
 
-    \resumeSubheading
-      {Backend Engineer $|$ Organisasi Mahasiswa Ahli Teknologi Informasi UGM}{March 2024 -- July 2025}
-      {Student-led IT organization comprising 8 specialized divisions and 80+ members managing real-world software projects.}{}
-      \resumeItemListStart
-        \resumeItem{Built a \textbf{reusable Go/Node.js/Docker backend framework} deployed across 4 client projects, \textbf{cutting development and deployment time by 60\%}.}
-        \resumeItem{Led weekly technical discussions for 15 engineers, driving adoption of \textbf{Docker-based deployment standardization} and shared backend tooling across project teams.}
-      \resumeItemListEnd
+% ---------- PROJECT ----------
+\cvsection{Project}
+\textbf{InvenioRDM GitOps Infrastructure} | \cvlink{https://github.com/vityasyyy/invenio-rdm-gitops}{GitHub Link}\par
+\begin{cvitems}
+  \item Designed and deployed Kubernetes infrastructure for a \textbf{full-stack research data platform} using Argo CD GitOps, managing \textbf{16 application components} through automated, dependency-aware provisioning.
+  \item Designed \textbf{secure cluster networking} with Cloudflare Tunnel and Kubernetes network controls, minimizing direct public exposure while preserving external application access.
+  \item Built \textbf{observability and CI safeguards} for the platform, integrating metrics, centralized logging, alerting, infrastructure validation, and secret-leak detection.
+\end{cvitems}
 
-  \resumeSubHeadingListEnd
-
-% ---------- PROJECTS ----------
-\section{Projects}
-  \resumeSubHeadingListStart
-     \resumeProjectHeading
-       {\textbf{InvenioRDM GitOps Infrastructure} $|$ \href{https://github.com/vityasyyy/invenio-rdm-gitops}{\underline{GitHub}}}{}
-       \resumeItemListStart
-        \resumeItem{Deployed a full-stack research data platform on \textbf{Kubernetes} using \textbf{ArgoCD} with 16 application definitions across 9 sync waves, automating infrastructure provisioning from security policies through to application rollout.}
-        \resumeItem{Architected zero-inbound network topology via \textbf{Cloudflare Tunnel} with default-deny NetworkPolicies, \textbf{Sealed Secrets} for encrypted GitOps, and restricted Pod Security Admission --- eliminating exposed firewall ports.}
-        \resumeItem{Shipped full-stack observability (\textbf{Prometheus, Grafana, Loki, Alertmanager}) with 4 dashboards and Discord alerting, plus a 3-pipeline \textbf{CI system} validating Kubernetes manifests, scanning for leaked secrets, and verifying deployment health.}
-       \resumeItemListEnd
-  \resumeSubHeadingListEnd
-
-% ---------- ADDITIONAL SKILLS & INTERESTS ----------
-\section{Additional Skills \& Interests}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     \textbf{Languages \& Frameworks}{: Go, Python, TypeScript, Gin-Gonic, Express, Pydantic} \\ \vspace{2pt}
-     \textbf{Data \& Infrastructure}{: PostgreSQL, MongoDB, Redis, Kafka, Docker, Kubernetes, ArgoCD, Terraform, Ansible, AWS S3, MinIO} \\ \vspace{2pt}
-     \textbf{Observability \& Testing}{: Prometheus, Grafana, Loki, Playwright, OpenTelemetry, CI/CD} \\ \vspace{2pt}
-     \textbf{Interests}{: LLM-powered automation, distributed systems, cloud computing}
-    }}
- \end{itemize}
+% ---------- TECHNICAL SKILLS ----------
+\cvsection{Technical Skills}
+\begin{cvitems}
+  \item \textbf{Languages:} Go, TypeScript, Python, SQL, NoSQL
+  \item \textbf{Data \& Messaging:} PostgreSQL, MongoDB, Redis, Redis Streams, Kafka
+  \item \textbf{Cloud \& Infrastructure:} Docker, Kubernetes, Argo CD, Terraform, AWS, Cloudflare
+  \item \textbf{Observability \& Testing:} Prometheus, Grafana, Loki, OpenTelemetry, Playwright, CI/CD
+  \item \textbf{Collaboration:} Git, GitHub
+\end{cvitems}
 
 \end{document}
