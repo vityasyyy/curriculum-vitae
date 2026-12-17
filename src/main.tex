@@ -24,34 +24,34 @@ Bachelor of Computer Science (4th Year) | GPA: 3.87/4.00\par
 \cvjob{Software Engineer Intern}{GDP Labs}{Jakarta, Indonesia}{February 2026 – June 2026}
 \textit{Enterprise AI automation platform for multi-agent LLM systems.}\par
 \begin{cvitems}
-  \item Built and deployed multi-agent LLM workflows across \textbf{5+ production client projects}, orchestrating \textbf{8 specialized agents} to automate operational workflows, information retrieval, monitoring, and analytics.
-  \item Automated an internal compliance workflow spanning report validation, organizational data resolution, document processing, and notifications, \textbf{replacing manual tracking with a reproducible reporting pipeline}.
-  \item Designed a shared integration layer for \textbf{5+ external tools}, migrating fragmented MCP-based implementations into a reusable connectors SDK and standardizing how agents accessed external services.
-  \item Re-architected \textbf{multi-tenant IAM provisioning} to improve consistency and failure handling across users, credentials, identities, and roles, using transactional persistence to prevent partially provisioned accounts.
+  \item Deployed multi-agent LLM workflows across \textbf{5+ production client projects}, orchestrating \textbf{8 specialized agents} with tool execution and provider fallback for operations, retrieval, monitoring, and analytics.
+  \item Replaced manual compliance tracking with a \textbf{reproducible reporting pipeline} that validates reports, resolves organizational data, processes documents, and sends notifications.
+  \item Consolidated fragmented MCP integrations for \textbf{5+ external tools} into a reusable \textbf{connectors SDK}, giving agents one standard interface to external services.
+  \item Re-architected \textbf{multi-tenant IAM provisioning} around transactional persistence for users, credentials, identities, and roles, \textbf{preventing partially provisioned accounts}.
 \end{cvitems}
 
 \cvjob{Backend Engineer}{PT Satria Duta Raya}{Yogyakarta, Indonesia}{October 2025 – January 2026}
 \textit{B2B procurement platform with asynchronous recommendation capabilities.}\par
 \begin{cvitems}
-  \item Architected a Go/Gin backend across \textbf{6 business domains}, establishing clear service and persistence boundaries to support independent feature development as the platform expanded.
-  \item Built an \textbf{asynchronous recommendation pipeline} with Redis Streams, retries, idempotent processing, and failure isolation to \textbf{reliably execute ranking workloads} in the background.
-  \item Implemented \textbf{monitoring across APIs} and background workers using Prometheus and Grafana, covering service health, application performance, and asynchronous processing failures.
+  \item Architected a Go/Gin backend across \textbf{6 business domains} with explicit service and persistence boundaries, reducing coupling and letting feature work proceed independently as the platform expanded.
+  \item Built an \textbf{asynchronous recommendation pipeline} on Redis Streams with idempotent processing, retry backoff, and failure isolation, moving ranking workloads off the request path.
+  \item Instrumented APIs and background workers with \textbf{Prometheus and Grafana} dashboards and alerts covering service health, request performance, and async processing failures.
 \end{cvitems}
 
 \cvjob{Backend Engineer}{JOINMUN}{Yogyakarta, Indonesia}{April 2025 – October 2025}
 \textit{Jogja International Model UN --- academic simulation platform for global diplomatic debates.}\par
 \begin{cvitems}
-  \item Improved backend and database performance to support \textbf{500+ concurrent registration} users while maintaining \textbf{99.9\% service availability} during peak traffic.
-  \item Built role-based administration and automated participant verification, \textbf{reducing manual staff workload by 40\%} across registration operations.
+  \item Scaled the registration backend to \textbf{500+ concurrent users} at \textbf{99.9\% service availability} during peak traffic by optimizing connection pooling and query performance.
+  \item Cut manual staff workload by \textbf{40\%} by building a role-based admin dashboard and approval pipeline that automated participant verification and permission-managed workflows.
 \end{cvitems}
 
 % ---------- PROJECT ----------
 \cvsection{Project}
 \textbf{InvenioRDM GitOps Infrastructure} | \cvlink{https://github.com/vityasyyy/invenio-rdm-gitops}{GitHub Link}\par
 \begin{cvitems}
-  \item Designed and deployed Kubernetes infrastructure for a \textbf{full-stack research data platform} using Argo CD GitOps, managing \textbf{16 application components} through automated, dependency-aware provisioning.
-  \item Designed \textbf{secure cluster networking} with Cloudflare Tunnel and Kubernetes network controls, minimizing direct public exposure while preserving external application access.
-  \item Built \textbf{observability and CI safeguards} for the platform, integrating metrics, centralized logging, alerting, infrastructure validation, and secret-leak detection.
+  \item Deployed a \textbf{16-component research data platform} on Kubernetes with Argo CD GitOps, provisioning the full stack through dependency-ordered sync waves.
+  \item Eliminated inbound firewall ports by routing access through \textbf{Cloudflare Tunnel} with default-deny NetworkPolicies, Sealed Secrets, and restricted Pod Security Admission.
+  \item Built \textbf{observability and CI safeguards} with Prometheus, Grafana, Loki, and Alertmanager, plus CI checks for manifest validation, secret-leak detection, and deployment health.
 \end{cvitems}
 
 % ---------- TECHNICAL SKILLS ----------
