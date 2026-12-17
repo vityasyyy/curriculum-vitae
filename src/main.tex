@@ -6,8 +6,8 @@
 {\centering
   {\fontsize{20}{24}\selectfont\bfseries Muhammad Argya Vityasy\par}
   \vspace{1pt}
-  {\fontsize{12}{14}\selectfont
-    Jakarta, Indonesia | \cvlink{mailto:vityasyyy@gmail.com}{vityasyyy@gmail.com} | (+62) 811 2950 70 | \cvlink{https://www.linkedin.com/in/vityasy}{LinkedIn} | \cvlink{https://github.com/vityasyyy}{GitHub}\par}
+  {\fontsize{10}{12}\selectfont
+    Jakarta, Indonesia | \cvlink{mailto:vityasyyy@gmail.com}{vityasyyy@gmail.com} | (+62) 811 2950 70 | \cvlink{https://vityasy.me}{vityasy.me} | \cvlink{https://www.linkedin.com/in/vityasy}{LinkedIn} | \cvlink{https://github.com/vityasyyy}{GitHub}\par}
 \par}
 \vspace{2pt}
 
@@ -20,45 +20,45 @@ Bachelor of Computer Science (4th Year) | GPA: 3.87/4.00\par
 % ---------- WORK EXPERIENCE ----------
 \cvsection{Work Experience}
 \cvjob{Software Engineer Intern}{Xendit}{Jakarta, Indonesia}{September 2026 – Present}
-\textit{Internal revenue-pipeline and AI-assisted payment-support platforms.}\par
+\textit{Internal revenue-pipeline, AI-assisted payment-support, and data-analytics platforms.}\par
 \begin{cvitems}
-  \item Built payment-provider transaction and read-only refund checks across an Express API and Zendesk sidebar, letting agents verify payments inside the ticket with bulk checks, timeouts, concurrency limits, redaction, and CSV export.
-  \item Shipped Go API and React/TypeScript UI features including server-side filtering, sorting, and pagination, closed-lost deal views, and accessible navigation, plus Cloud Run deployment via Terraform and Argo CD staging configuration.
-  \item Built and hardened an Airflow/BigQuery ingestion and classification pipeline: fixed load-job 429s by consolidating chunked staging loads, added backfill and empty-day handling, and wrote contract/SQL tests.
+  \item Delivered a \textbf{revenue-pipeline platform} (\textbf{200+ merged PRs}) across a \textbf{21-endpoint Go API} (20--60\,ms, \textbf{90\%+ coverage}) and \textbf{9-route React/TS UI}, cutting initial shell \textbf{40\%} and deploying to \textbf{EKS} via Argo CD and Terraform-managed AWS infra.
+  \item Replaced manual portal lookups with \textbf{one-click single and 50-reference bulk payment checks} across \textbf{11 channels} inside the support workflow, backed by PII redaction and \textbf{5,000+ automated tests} (\textbf{94\%+ API branch coverage}).
+  \item Hardened daily \textbf{Airflow/BigQuery} analytics across \textbf{7 brands} (\textbf{2,600+ taxonomy rows}, \textbf{240+ tests}), eliminating BigQuery rate-limit failures by cutting staging load jobs \textbf{3x per flush} and unblocking a \textbf{4-month backfill}.
 \end{cvitems}
 
 \cvjob{Software Engineer Intern}{GDP Labs}{Jakarta, Indonesia}{February 2026 – June 2026}
 \textit{Enterprise AI automation platform for multi-agent LLM systems.}\par
 \begin{cvitems}
-  \item Deployed multi-agent LLM workflows across \textbf{5+ production client projects}, orchestrating \textbf{8 specialized agents} with tool execution and provider fallback for operations, retrieval, monitoring, and analytics.
-  \item Replaced manual compliance tracking with a \textbf{reproducible reporting pipeline} that validates reports, resolves organizational data, processes documents, and sends notifications.
-  \item Consolidated fragmented MCP integrations for \textbf{5+ external tools} into a reusable \textbf{connectors SDK}, giving agents one standard interface to external services.
-  \item Re-architected \textbf{multi-tenant IAM provisioning} around transactional persistence for users, credentials, identities, and roles, \textbf{preventing partially provisioned accounts}.
+  \item Deployed \textbf{multi-agent LLM workflows} across \textbf{5+ production client projects}, orchestrating \textbf{8 specialized agents} with automated tool execution and provider fallback for operations, retrieval, and analytics.
+  \item Replaced manual compliance tracking with an \textbf{automated reporting pipeline} backed by \textbf{100\% unit-test coverage} on core retrieval modules, standardizing validation, document processing, and notifications.
+  \item Unified fragmented integrations for \textbf{5+ external tools} into a reusable \textbf{connectors SDK}, giving engineering teams and agents a single standard interface to external services.
+  \item Re-architected \textbf{multi-tenant IAM provisioning} around transactional persistence for users, credentials, and roles, \textbf{eliminating partially provisioned accounts}.
 \end{cvitems}
 
 \cvjob{Backend Engineer}{PT Satria Duta Raya}{Yogyakarta, Indonesia}{October 2025 – January 2026}
 \textit{B2B procurement platform with asynchronous recommendation capabilities.}\par
 \begin{cvitems}
-  \item Architected a Go/Gin backend across \textbf{6 business domains} with explicit service and persistence boundaries, reducing coupling and letting feature work proceed independently as the platform expanded.
-  \item Built an \textbf{asynchronous recommendation pipeline} on Redis Streams with idempotent processing, retry backoff, and failure isolation, moving ranking workloads off the request path.
-  \item Instrumented APIs and background workers with \textbf{Prometheus and Grafana} dashboards and alerts covering service health, request performance, and async processing failures.
+  \item Architected a \textbf{Go backend across 6 business domains} with clear service and data boundaries, reducing coupling so teams could ship features independently as the platform scaled.
+  \item Offloaded ranking workloads from user requests by building an \textbf{asynchronous recommendation pipeline} on \textbf{Redis Streams} with idempotent processing, retry backoff, and failure isolation.
+  \item Improved production visibility by instrumenting APIs and workers with \textbf{Prometheus and Grafana} dashboards and alerts covering service health, latency, and background job failures.
 \end{cvitems}
 
 % ---------- PROJECT ----------
 \cvsection{Project}
 \textbf{InvenioRDM GitOps Infrastructure} | \cvlink{https://github.com/vityasyyy/invenio-rdm-gitops}{GitHub Link}\par
 \begin{cvitems}
-  \item Deployed a \textbf{16-component research data platform} on Kubernetes with Argo CD GitOps, provisioning the full stack through dependency-ordered sync waves.
-  \item Eliminated inbound firewall ports by routing access through \textbf{Cloudflare Tunnel} with default-deny NetworkPolicies, Sealed Secrets, and restricted Pod Security Admission.
-  \item Built \textbf{observability and CI safeguards} with Prometheus, Grafana, Loki, and Alertmanager, plus CI checks for manifest validation, secret-leak detection, and deployment health.
+  \item Deployed a \textbf{17-component research data platform} on Kubernetes with \textbf{Argo CD GitOps}, automating reproducible full-stack provisioning across \textbf{10 dependency-ordered sync waves}.
+  \item Eliminated \textbf{all inbound firewall ports} by routing access through \textbf{Cloudflare Tunnel} with default-deny NetworkPolicies, Sealed Secrets, and restricted Pod Security Admission.
+  \item Built \textbf{observability and CI safeguards} with Prometheus, Grafana, Loki, and Alertmanager, plus automated manifest validation, secret-leak detection, and deployment health checks.
 \end{cvitems}
 
 % ---------- TECHNICAL SKILLS ----------
 \cvsection{Technical Skills}
 \begin{cvitems}
   \item \textbf{Languages:} Go, TypeScript, Python, SQL, NoSQL
-  \item \textbf{Data \& Messaging:} PostgreSQL, MongoDB, Redis, Redis Streams, Kafka
-  \item \textbf{Cloud \& Infrastructure:} Docker, Kubernetes, Argo CD, Terraform, AWS, Cloudflare
+  \item \textbf{Data \& Messaging:} PostgreSQL, MongoDB, Redis, Redis Streams, Kafka, BigQuery
+  \item \textbf{Cloud \& Infrastructure:} Docker, Kubernetes, Argo CD, Terraform, AWS, GCP, Cloudflare
   \item \textbf{Observability \& Testing:} Prometheus, Grafana, Loki, OpenTelemetry, Playwright, CI/CD
   \item \textbf{Collaboration:} Git, GitHub
 \end{cvitems}
